@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  background:linear-gradient(135deg,#ffb6c1,#ffd1dc,#ffe4ec);
+  overflow:hidden;
+  font-family:Arial;
+}
+
+/* STARS */
+#stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.star{
+  position:absolute;
+  width:2px;height:2px;
+  background:white;border-radius:50%;
+  animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{
+  from{opacity:.3}
+  to{opacity:1}
+}
+
+/* PASSWORD */
+#lock{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#ffc0cb;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+/* CENTER UI */
+#center{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:5;
+}
+
+/* POLAROID */
+.photo{
+  position:absolute;
+  background:white;
+  padding:10px 10px 40px;
+  box-shadow:0 8px 15px rgba(0,0,0,0.2);
+  opacity:0;
+  transform:translateY(40px);
+  transition:transform .4s, box-shadow .4s;
+}
+
+/* SLIDE IN */
+.photo.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* GLOW HOVER */
+.photo:hover{
+  transform:scale(1.12);
+  box-shadow:0 0 25px rgba(255,100,150,.9);
+}
+
+/* IMAGE */
+.photo img{
+  width:130px;
+  display:block;
+}
+
+/* CAPTION */
+.caption{
+  text-align:center;
+  font-size:14px;
+  margin-top:6px;
+  color:#333;
+}
+
+/* HEARTS */
+.heart{
+  position:fixed;
+  top:-20px;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh); }
+}
+
+/* VIEWER */
+#viewer{
+  display:none;
+  position:fixed;
+  width:100%;height:100%;
+  background:rgba(0,0,0,.9);
+  justify-content:center;
+  align-items:center;
+}
+#viewer img{max-width:90%;max-height:90%}
+</style>
+
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div id="lock">
+<h2>Enter Password ❤️</h2>
+<input type="password" id="p">
+<button onclick="unlock()">Open</button>
+<p id="msg"></p>
+</div>
+
+<audio id="music" loop>
+<source src="I Thought I Saw Your Face Today.mp3">
+</audio>
+
+<div id="main" style="display:none">
+
+<div id="center">
+<h2>Happy Valentines day twinnie pie ❤️</h2>
+<button onclick="playMusic()">Play Music 🎵</button>
+<p>67 89 will you be my valentine mommy?</p>
+<button onclick="yes()">Yes 💖</button>
+<button onclick="no()">No 😢</button>
+<p id="reply"></p>
+<p id="secret" style="font-size:24px;color:#d6006e;"></p>
+</div>
+
+<!-- PHOTOS -->
+
+<script>
+function photoBlock(id,src){
+document.write(`
+<div class="photo" onclick="view(this)" id="${id}">
+<img src="${src}">
+<div class="caption">my wife</div>
+</div>`)
+}
+</script>
+
+<script>
+photoBlock("p1","twin.jpg")
+photoBlock("p2","twin 2.jpg")
+photoBlock("p3","twin 3.jpg")
+photoBlock("p4","twin 4.jpg")
+photoBlock("p5","twin 5.jpg")
+photoBlock("p6","twin 6.jpg")
+photoBlock("p7","twin 7.jpg")
+photoBlock("p8","twin 8.jpg")
+photoBlock("p9","twin 9.jpg")
+photoBlock("p10","twin 10.jpg")
+</script>
+
+</div>
+
+<div id="viewer" onclick="this.style.display='none'">
+<img id="big">
+</div>
+
+<script>
+
+/* STARS */
+for(let i=0;i<120;i++){
+ let s=document.createElement("div");
+ s.className="star";
+ s.style.left=Math.random()*100+"vw";
+ s.style.top=Math.random()*100+"vh";
+ s.style.animationDuration=(1+Math.random()*3)+"s";
+ stars.appendChild(s);
+}
+
+/* PASSWORD */
+function unlock(){
+if(p.value==="24oct"){
+ lock.style.display="none";
+ main.style.display="block";
+ placePhotos();
+}else msg.innerHTML="how dumb are you";
+}
+
+/* EDGE LAYOUT + SLIDE IN */
+function placePhotos(){
+
+const leftX=[1,16];
+const rightX=[82,67];
+const spacing=18;
+let i=1;
+
+/* LEFT */
+for(let c=0;c<2;c++){
+ for(let r=0;r<3 && i<=5;r++){
+  let el=document.getElementById("p"+i++);
+  el.style.left=leftX[c]+"vw";
+  el.style.top=(5+r*spacing)+"vh";
+  setTimeout(()=>el.classList.add("show"),200*i);
+ }
+}
+
+/* RIGHT */
+for(let c=0;c<2;c++){
+ for(let r=0;r<3 && i<=10;r++){
+  let el=document.getElementById("p"+i++);
+  el.style.left=rightX[c]+"vw";
+  el.style.top=(5+r*spacing)+"vh";
+  setTimeout(()=>el.classList.add("show"),200*i);
+ }
+}
+}
+
+/* VIEW */
+function view(el){
+viewer.style.display="flex";
+big.src=el.querySelector("img").src;
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.className="heart";
+h.innerHTML="❤️";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(3+Math.random()*4)+"s";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},300);
+
+/* BUTTONS */
+function yes(){
+reply.innerHTML="YAYAYAYAYAYAYYY ❤️";
+secret.innerHTML="YAYAYAYYY LOVEE U MUWAHHH 💖";
+}
+function no(){ reply.innerHTML="nigger click yes"; }
+function playMusic(){ music.play(); }
+
+</script>
+
+</body>
+</html>
